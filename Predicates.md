@@ -9,7 +9,7 @@ filter_by :bar, with: :between
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -43,7 +43,7 @@ filter_by :bar, with: :does_not_match_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -60,7 +60,7 @@ filter_by :bar, with: :does_not_match_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -94,7 +94,7 @@ filter_by :bar, with: :eq_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -111,7 +111,7 @@ filter_by :bar, with: :eq_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -145,7 +145,7 @@ filter_by :bar, with: :gt_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[2,4]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=2&filter[bar][]=4'
 ```
 
 - SQL:
@@ -162,7 +162,7 @@ filter_by :bar, with: :gt_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[2,4]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=2&filter[bar][]=4'
 ```
 
 - SQL:
@@ -196,7 +196,7 @@ filter_by :bar, with: :gteq_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[2,4]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=2&filter[bar][]=4'
 ```
 
 - SQL:
@@ -213,7 +213,7 @@ filter_by :bar, with: :gteq_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[2,4]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=2&filter[bar][]=4'
 ```
 
 - SQL:
@@ -247,7 +247,7 @@ filter_by :bar, with: :in
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,2]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=2'
 ```
 
 - SQL:
@@ -264,8 +264,9 @@ filter_by :bar, with: :in_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[[1,2],[3,4]]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1,2&filter[bar][]=3,4'
 ```
+
 
 - SQL:
 ```sql
@@ -281,7 +282,7 @@ filter_by :bar, with: :in_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[[1,2],[3,4]]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1,2&filter[bar][]=3,4'
 ```
 
 - SQL:
@@ -315,7 +316,7 @@ filter_by :bar, with: :lt_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,2]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=2'
 ```
 
 - SQL:
@@ -332,7 +333,7 @@ filter_by :bar, with: :lt_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,2]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=2'
 ```
 
 - SQL:
@@ -366,7 +367,7 @@ filter_by :bar, with: :lteq_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,2]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=2'
 ```
 
 - SQL:
@@ -383,7 +384,7 @@ filter_by :bar, with: :lteq_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,2]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=2'
 ```
 
 - SQL:
@@ -417,7 +418,7 @@ filter_by :bar, with: :matches_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -434,7 +435,7 @@ filter_by :bar, with: :matches_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=["toto","tata"]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=toto&filter[bar][]=tata]'
 ```
 
 - SQL:
@@ -451,7 +452,7 @@ filter_by :bar, with: :not_between
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -485,7 +486,7 @@ filter_by :bar, with: :not_eq_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -502,7 +503,7 @@ filter_by :bar, with: :not_eq_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -519,7 +520,7 @@ filter_by :bar, with: :not_in
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -536,7 +537,7 @@ filter_by :bar, with: :not_in_all
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
@@ -553,7 +554,7 @@ filter_by :bar, with: :not_in_any
 
 - request:
 ```bash
-curl -X GET 'http://localhost:3000/foo?filter[bar]=[1,3]'
+curl -X GET 'http://localhost:3000/foo?filter[bar][]=1&filter[bar][]=3'
 ```
 
 - SQL:
